@@ -50,6 +50,101 @@ src/main/java/com/example/library
 └── util/            # Utilities
 ```
 
+## Class Diagram
+
+```mermaid
+classDiagram
+    class Book {
+        -String title
+        -String author
+        -String isbn
+        -int publicationYear
+        -BookStatus status
+        -String branchId
+    }
+    class Patron {
+        -String patronId
+        -String name
+        -String email
+        -String phone
+    }
+    class Loan {
+        -String loanId
+        -String isbn
+        -String patronId
+        -LocalDate checkoutDate
+        -LocalDate dueDate
+        -LocalDate returnDate
+    }
+    class Reservation {
+        -String reservationId
+        -String isbn
+        -String patronId
+        -LocalDateTime reservedAt
+    }
+    class LibraryBranch {
+        -String branchId
+        -String name
+        -String location
+    }
+
+    class BookService
+    class PatronService
+    class LendingService
+    class InventoryService
+    class BranchService
+    class TransferService
+    class ReservationService
+    class RecommendationService
+
+    class BookRepository
+    class PatronRepository
+    class LoanRepository
+    class ReservationRepository
+    class BranchRepository
+
+    class BookSearchStrategy
+    class RecommendationStrategy
+    class NotificationService
+    class BookAvailabilityObserver
+
+    BookService --> BookRepository
+    PatronService --> PatronRepository
+    PatronService --> LoanRepository
+    LendingService --> BookRepository
+    LendingService --> PatronRepository
+    LendingService --> LoanRepository
+    LendingService --> ReservationRepository
+    LendingService --> NotificationService
+    InventoryService --> BookRepository
+    BranchService --> BranchRepository
+    TransferService --> BookRepository
+    TransferService --> BranchService
+    ReservationService --> BookRepository
+    ReservationService --> PatronRepository
+    ReservationService --> ReservationRepository
+    RecommendationService --> LoanRepository
+    RecommendationService --> BookRepository
+    RecommendationService --> RecommendationStrategy
+
+    BookService --> BookSearchStrategy
+    NotificationService --> BookAvailabilityObserver
+    Loan --> Book
+    Loan --> Patron
+    Reservation --> Book
+    Reservation --> Patron
+    Book --> LibraryBranch
+```
+
+## Submission Deliverables Checklist
+
+- Java source code for the Library Management System.
+- Clear and concise `README.md`.
+- Class diagram included in this README.
+- GitHub repository link: [LibraryManagementSystem](https://github.com/Yatharth-Sharma2103/LibraryManagementSystem).
+- Submission PR link: [PR #1](https://github.com/Yatharth-Sharma2103/LibraryManagementSystem/pull/1).
+- Repository visibility: Public.
+
 ## Tech Stack
 
 - Java 21
