@@ -1,0 +1,4 @@
+#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.
+#Thu Aug 06 06:55:45 IST 2026
+@default-services-mvn/-https\://mvn.ci.artifacts.walmart.com/artifactory/services-mvn/.lastUpdated=1785979545199
+https\://mvn.ci.artifacts.walmart.com/artifactory/services-mvn/.error=Could not transfer artifact org.apache.maven.plugins\:maven-resources-plugin\:pom\:3.3.1 from/to services-mvn/ (https\://mvn.ci.artifacts.walmart.com/artifactory/services-mvn/)\: mvn.ci.artifacts.walmart.com\: nodename nor servname provided, or not known
